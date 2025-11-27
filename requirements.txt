@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langchain
+langchain-openai
+langchain-community
+chromadb
+python-dotenv
+pydantic
+sentence-transformers
+langchain-huggingface
+beautifulsoup4
+requests
+langchain-google-genai
