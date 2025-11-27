@@ -24,7 +24,6 @@ A vector database captures *semantic similarity*, but a **Knowledge Graph (KG)**
 If a user asks: *"How do I increase leads on LinkedIn?"*
 *   **Vector Search** might just find generic articles containing "leads" and "LinkedIn".
 *   **Knowledge Graph** traversal could follow the path: `LinkedIn` $\rightarrow$ `Audience: Professionals` $\rightarrow$ `Content Type: Case Studies`.
-*   The agent can then explicitly recommend Case Studies, even if the specific retrieved article didn't explicitly link them, because the *graph* holds that domain truth.
 
 ## 3. Evaluation Strategy
 
@@ -52,3 +51,12 @@ The agent can evolve from a static system to a learning system through the follo
 **2. Semantic Memory (Long-term Adaptation):**
 *   Using **LangGraph's Checkpointer** or a separate memory vector store, the agent can remember user-specific preferences (e.g., *"This user always prefers a 'Witty' tone"*).
 *   Over time, the agent implicitly adjusts its default style for that specific user without needing explicit instructions in every prompt.
+
+## 5. Additional Improvements: Vector Database Upgrade
+
+**Scalability & Performance:**
+*   **Migration to Production-Grade DB:** Moving from the local ChromaDB instance to a managed solution like **Pinecone**, **Weaviate**, or **Qdrant**.
+*   **Benefits:**
+    *   **Hybrid Search:** Combining dense vector search (semantic) with sparse keyword search (BM25) to improve retrieval accuracy for specific marketing terms.
+    *   **Scalability:** Handling millions of marketing blog chunks with low latency (<50ms).
+    *   **Metadata Filtering:** Efficiently filtering search results by date (e.g., "only strategies from 2025") or source authority.
